@@ -24,6 +24,9 @@
 
 ### 版本历史
 
+#### v1.1.0
+- 为设置页面增加了正确的条目名称
+
 #### v1.0.0
 - 初始版本
 
@@ -38,12 +41,12 @@ WTFPL – 你想干嘛就干嘛。
 
 ### Description
 
-Press V to make your experimental dog whimper. Now you can hear its sad little sounds without having to hurt it.
+Press V to make your expie whimper. Now you can hear its sad little sounds without having to hurt it.
 
 ### Features
 
-- Press **V** to make your expie whine
-- Customizable key binding in game settings
+- Press **V** to make your expie whimper.
+- Customizable key binding in game settings.
 
 ### Installation
 
@@ -52,6 +55,9 @@ Press V to make your experimental dog whimper. Now you can hear its sad little s
 3. Launch the game
 
 ### Changelog
+
+#### v1.1.0
+- Added a proper label in the settings menu.
 
 #### v1.0.0
 - Initial release

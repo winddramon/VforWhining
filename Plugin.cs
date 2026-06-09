@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace VforWhining
 {
-    [BepInPlugin("Yoshiko_G.VforWhining", "VforWhining", "1.0.0")]
+    [BepInPlugin("Yoshiko_G.VforWhining", "VforWhining", "1.1.0")]
     public class VforWhiningMain : BaseUnityPlugin
     {
         
@@ -38,6 +38,7 @@ namespace VforWhining
                             return;
                         }
                         body.eatTime = 0.5f;
+                        //Debug.Log("键值为：" + pantSound.painSounds[Random.Range(0, pantSound.painSounds.Length)]);
                         Sound.Play(pantSound.painSounds[Random.Range(0, pantSound.painSounds.Length)], __instance.body.transform.position, false, true, null, 1f, 1f, false, false);
                     }
                 }
@@ -61,6 +62,15 @@ namespace VforWhining
             __result.Add(settingKeybind99);
             //File.WriteAllText(Application.persistentDataPath + "/已执行.json", "a");
             return __result;
+        }
+    }
+
+    [HarmonyPatch(typeof(Locale), "LoadLanguage")]
+    class Locale_LoadLanguage_Patch
+    {
+        static void Postfix()
+        {
+            Locale.currentLang.other.Add("gamesetwhining", "Whining");
         }
     }
 }
