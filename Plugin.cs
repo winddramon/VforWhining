@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace VforWhining
 {
-    [BepInPlugin("Yoshiko_G.VforWhining", "VforWhining", "1.1.0")]
+    [BepInPlugin("Yoshiko_G.VforWhining", "VforWhining", "1.2.0")]
     public class VforWhiningMain : BaseUnityPlugin
     {
         
@@ -21,11 +21,13 @@ namespace VforWhining
     {
         static void Postfix(PlayerCamera __instance)
         {
-            //Debug.Log("监测到执行");
+            if(PauseHandler.paused || __instance.craftingPanel.activeSelf || __instance.tradeMenu.activeSelf || MinigameBase.main.currentMinigame)
+            {
+                return;
+            }
             var checkKeyCode = KeyBinds.GetBind("whining") != KeyCode.None ? KeyBinds.GetBind("whining") : KeyCode.V;
             if (Input.GetKeyDown(checkKeyCode))
             {
-                //Debug.Log("监测到按下");
                 PantSound pantSound = __instance.body.GetComponent<PantSound>();
                 var bodyField = AccessTools.Field(typeof(PantSound), "body");
                 if (bodyField != null)
@@ -38,7 +40,6 @@ namespace VforWhining
                             return;
                         }
                         body.eatTime = 0.5f;
-                        //Debug.Log("键值为：" + pantSound.painSounds[Random.Range(0, pantSound.painSounds.Length)]);
                         Sound.Play(pantSound.painSounds[Random.Range(0, pantSound.painSounds.Length)], __instance.body.transform.position, false, true, null, 1f, 1f, false, false);
                     }
                 }
@@ -47,11 +48,11 @@ namespace VforWhining
     }
 
     [HarmonyPatch(typeof(Settings), "DefaultSettings")]
+    //[HarmonyPriority(Priority.VeryLow)]
     class Settings_DefaultSettings_Patch
     {
         static List<Setting> Postfix(List<Setting> __result)
         {
-            //Debug.Log("监测到执行");
             SettingKeybind settingKeybind99 = new SettingKeybind();
             settingKeybind99.name = "whining";
             settingKeybind99.value = KeyCode.V;
@@ -60,7 +61,6 @@ namespace VforWhining
             };
             settingKeybind99.category = Setting.SettingCategory.Input;
             __result.Add(settingKeybind99);
-            //File.WriteAllText(Application.persistentDataPath + "/已执行.json", "a");
             return __result;
         }
     }

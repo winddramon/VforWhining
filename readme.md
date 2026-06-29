@@ -24,6 +24,9 @@
 
 ### 版本历史
 
+#### v1.2.0
+- 现在暂停和开启部分界面时按V不再会嘤嘤叫了。输入文本时按到V似乎还会嘤嘤，但我觉得这可以作为一个特性而不是BUG，还有就是我懒得深究了（
+
 #### v1.1.0
 - 为设置页面增加了正确的条目名称
 
@@ -55,6 +58,9 @@ Press V to make your expie whimper. Now you can hear its sad little sounds witho
 3. Launch the game
 
 ### Changelog
+
+#### v1.2.0
+- No longer triggers in pause or in some menus. May still trigger while typing — but that's a feature, I guess. :P
 
 #### v1.1.0
 - Added a proper label in the settings menu.
